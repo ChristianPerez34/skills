@@ -35,6 +35,8 @@ Select one missing or weak layer from the scorecard, implement it, and update th
 
 ## Workflow
 
+Scope by mode: `audit` ends with the scorecard (§§1-3) plus a recommended next improvement (§4, proposal only) and report (§8); it makes no product-code or configuration changes. §§5-7 apply only to `bootstrap` and `upgrade` modes.
+
 ### 1. Establish repository context
 
 Inspect:
