@@ -36,6 +36,12 @@ Scope: `<packages, services, or whole repository>`
 | Feedback loop | `<status>` | `<paths and commands>` | `<failure>` | `<gap>` |
 | Agent judgment | `<status>` | `<paths and commands>` | `<decision>` | `<why it cannot be automated>` |
 
+## Project evidence (when applicable)
+
+| Principle or goal reference | Transition or failure | Check or proposed check | Observed result vs target | Gap |
+|---|---|---|---|---|
+| `<ID or heading>` | `<map entry or risk>` | `<command or protocol>` | `<evidence or unknown>` | `<uncovered case or limitation>` |
+
 ## Prioritized improvements
 
 | Priority | Improvement | Decision layer | Bounded scope | Cost | Proof of success | Status |

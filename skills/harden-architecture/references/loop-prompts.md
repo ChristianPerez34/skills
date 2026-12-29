@@ -8,7 +8,7 @@ The skills chain in a fixed order, and the chain state lives in files — not in
 find-implicit-state-machines   (once per campaign; refresh if the map goes stale)
   → software-systems-bootstrap audit   (once; feeds the sizing decision)
     → harden-architecture wave loop    (one wave per loop iteration, never more)
-      → CONVERGED → stop looping
+      → CONVERGED, PAUSED or CATEGORY EXHAUSTED → stop looping
 ```
 
 Never skip ahead: formalization waves before ownership waves prove properties of tables that are about to be replaced. Deletion waves before migration waves break callers. The wave loop's priority order exists to prevent this — the loop prompts below enforce it by limiting each iteration to exactly one wave.
@@ -19,13 +19,12 @@ Never skip ahead: formalization waves before ownership waves prove properties of
 Invoke the harden-architecture skill and run ONLY its step 0 (sizing) for this
 repository:
 
-1. Invoke the find-implicit-state-machines skill for the state-machine inventory.
-2. Invoke the software-systems-bootstrap skill in audit mode for the safeguard
-   layer map. If either skill is unavailable, produce the equivalent manually.
-3. Complete the sizing decision: which layers are in scope, the impact threshold,
-   and the ranked hotspot inventory.
-4. Write everything to decisions-and-risks.md and the inventory file in an
-   isolated worktree or branch.
+1. Record my scope, approved principles, completion goals (if assigned), their
+   checks and guardrails, total campaign budget and per-wave attempt limit.
+   Apply the skill's defaults only for limits I did not specify.
+2. Map state machines and pass the evidence to the safeguard audit per step 0.
+3. In the isolated worktree or branch, save decisions-and-risks.md and the
+   ranked inventory with impact threshold, goal links and verification gaps.
 
 Then STOP. Do not start wave 1. Report the ranked inventory and the scope
 decision so I can adjust it before the loop starts.
@@ -41,23 +40,18 @@ Invoke the harden-architecture skill and run EXACTLY ONE wave in this repository
 1. Read decisions-and-risks.md and the hotspot inventory first — they are the
    campaign state. If they do not exist, STOP and tell me to run iteration zero
    first.
-2. Take the highest-ranked unaddressed hotspot above the impact threshold and
-   run one complete wave: pin behavior, fix at the root, migrate every caller,
-   delete the old path, formalize and ratchet if in scope, verify, adversarial
-   review, log.
-3. Update the inventory with the outcome.
+2. Restore both budgets and resume or run one wave per SKILL.md, including its stop rules.
 
 Hard limits for this iteration:
 - ONE wave only. Do not start a second wave even if time remains.
 - If the highest-ranked target turns out to be dead, dark, or lower-impact than
   the threshold, disposition it in the inventory and end the iteration WITHOUT
-  substituting another target — I want visibility into inventory drift.
-- If step 1 of the wave surfaces no target above threshold and every hotspot is
-  dispositioned, print exactly: CAMPAIGN CONVERGED — plus the final metrics —
-  and do no further work.
+   substituting another target. Update the log and apply the stop rules.
+- End with the exact status line from the skill's convergence rules.
+  A new session does not grant more budget.
 ```
 
-The `CAMPAIGN CONVERGED` token is the loop kill-switch: when it appears, stop scheduling iterations. The no-substitution rule is deliberate — silent target substitution is how a loop drifts from your ranked priorities into whatever the agent found convenient.
+Schedule another iteration only when the final line is exactly `CAMPAIGN CONTINUE`. A missing status, pause or convergence stops scheduling. A paused campaign needs the recorded blocker resolved before resuming.
 
 ## Prompt 3 — Conservative variant (human reviews between iterations)
 
@@ -65,13 +59,14 @@ Use when the runtime cannot spawn review sessions, or when you want eyes on ever
 
 ```text
 Invoke the harden-architecture skill and run ONE wave, stopping after wave step 6
-(verify). Then:
+(verify). If verification is blocked or no change is retained, follow the
+skill's pause or unsuccessful-wave path and STOP. Only for a verified diff:
 
 1. Print the reviewer prompt from references/adversarial-review.md verbatim so I
    can run it in a separate session myself.
 2. Print the exact diff range and files changed for me to paste into that session.
-3. STOP. Do not fix anything further, do not log the wave as closed — the wave
-   stays open until I bring back findings.
+3. Checkpoint measurements and both budgets, mark review pending and STOP.
+   The wave stays open until I bring back findings. End with CAMPAIGN PAUSED.
 ```
 
 Follow-up iteration once findings exist:
@@ -81,9 +76,7 @@ Here are the adversarial review findings for the open wave:
 
 <paste findings>
 
-Process them per references/adversarial-review.md: fix confirmed findings,
-record rejections with their mechanisms, log the wave closed, then STOP.
-Do not start the next wave in this iteration.
+Process the findings per wave steps 7–8, then STOP.
 ```
 
 ## Prompt 4 — Scoped loop (single layer)
@@ -95,8 +88,7 @@ Invoke the harden-architecture skill and run EXACTLY ONE wave, restricted to
 targets in this category only: client lifecycle and stuck-UI hotspots (missing
 generation guards, uncancelled timers or listeners, double-submit races, error
 states masked by loading flags). All other rules of the wave loop apply unchanged.
-If no target in this category remains above threshold, print exactly:
-CATEGORY EXHAUSTED — and stop.
+Apply the scoped convergence rules in SKILL.md.
 ```
 
 Same shape works for `backend concurrency`, `dead-code deletion`, or `test/CI speedup` categories. Run categories in the wave loop's priority order unless you have a reason: primitives/ownership first, concurrency second, UI third, formalization fourth, deletion and speedup last.

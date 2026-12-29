@@ -50,6 +50,8 @@ Inspect:
 
 Record commands exactly as found. If a required concept is absent, record the gap instead of inventing project terminology.
 
+Reuse any state-machine map supplied by the caller. Read approved project records (defaults: `docs/design-principles.md`, `docs/project-goals.md`). Apply `design-principles` for constraints and `project-goals` for measures, or read the records directly. Without either, continue from repository contracts and the request. Keep audit read-only even when consulting another skill.
+
 **Completion criterion:** the report names the repository’s authoritative commands, CI entry points, architecture constraints, and current working-tree risk.
 
 ### 2. Classify safeguards by decision power
@@ -65,6 +67,7 @@ For each candidate safeguard, classify it:
 
 For every gap, answer:
 
+- Which approved principle, goal or mapped transition does it protect, if any? Carry its ID or source heading into the scorecard.
 - What failure does this catch?
 - Which layer can decide it most mechanically?
 - What is the cheapest credible signal?
@@ -90,7 +93,7 @@ Separate facts from recommendations. Never claim a gate exists because a configu
 
 ### 4. Choose the next improvement
 
-Prioritize in this order unless repository risk gives a clear reason to deviate:
+For each applicable constraint or goal, translate the observable failure into the cheapest reliable check. Use the approved measurement protocol for outcomes; keep noisy metrics observational and judgment calls in the register. A proxy test passing does not prove the goal. Prioritize verified risks to approved outcomes, then use this order:
 
 1. A broken or missing feedback gate that lets existing checks be bypassed.
 2. A cheap static check that prevents recurring defects.
@@ -102,7 +105,7 @@ Prioritize in this order unless repository risk gives a clear reason to deviate:
 
 Prefer one small vertical slice. Do not combine a broad refactor, tooling migration, and test rewrite in one bootstrap change.
 
-**Completion criterion:** the selected improvement has a bounded file list, a red or failing proof before the change where feasible, a green proof after it, and a rollback path.
+**Completion criterion:** the selected improvement has a bounded file list, a red or failing proof before the change where feasible, a green proof after it, and a rollback path. In audit mode describe the expected proofs only.
 
 ### 5. Implement safely
 
@@ -129,6 +132,8 @@ Run the narrowest relevant checks first, then the repository’s required checks
 - repeated runs are stable enough for an engineering gate
 
 For tests, favor integration or contract coverage through public interfaces. For expensive checks such as mutation testing, fuzzing, formal proofs, or deterministic simulation, establish a bounded target and record runtime and scope.
+
+For uncertain effectiveness use `empirical-research` if available, or compare a known failure and valid control under identical conditions. Record both results and any unmeasured outcome in the scorecard. Stay within the selected mode and budget.
 
 **Completion criterion:** verification results include exact commands, pass/fail status, scope, and any environment limitation.
 

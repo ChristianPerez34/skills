@@ -16,6 +16,10 @@ surviving review. Try to break this diff across five lenses. Read the connected 
 not only the diff. Report every finding with path:line evidence and a concrete failure
 scenario; rank by severity. Read-only: change nothing.
 
+Check the campaign log against the approved project records and diff. Flag any
+violated principle, changed acceptance criterion, missing guardrail check or
+goal claim supported only by a proxy. Cite the conflicting evidence.
+
 1. Concurrency, locking, performance: Can any interleaving, retry, partial failure, or
    out-of-order event corrupt state, drop updates, or deadlock? Were locks or writes
    added to a hot read path that was previously lock-free?
