@@ -7,6 +7,8 @@ description: Map implicit state machines in application code, especially workflo
 
 Keep the investigation read-only. An implicit state machine is behavior where the next state or effects depend on the current state plus an event or condition, but the transitions are spread across the code rather than represented by one authoritative model. A state field by itself is not a machine; establish temporal behavior.
 
+Read approved project records where available (defaults: `docs/design-principles.md` and `docs/project-goals.md`). Apply `design-principles` to identify invariants and `project-goals` to identify affected outcomes. Use the records directly if those skills are absent. Missing records never block mapping; skip unmapped links rather than inventing requirements. Goals guide interpretation, not coverage.
+
 ## Process
 
 1. **Bound the scope.** Read repository instructions and app docs/config; map app-owned production roots and entry points. Exclude generated, vendored, and dependency code by default; use tests to corroborate production behavior. **Done when** every production root is in scope and every exclusion is recorded.
@@ -22,6 +24,7 @@ Keep the investigation read-only. An implicit state machine is behavior where th
    - Every implicit or partial machine, with its carriers and `path:line` evidence.
    - States and transitions (`from | event/guard | to | effect/output`), plus why the machine is implicit or partial.
    - Invariants, risky or invalid combinations, confidence, and unresolved boundaries where relevant.
+   - For each relevant risk: `machine / transition → principle or goal ID (or source heading) → observable failure → existing check or evidence gap`. Hand this evidence to the caller; distinguish a possible failure from a measured goal miss.
    - Explicit machines, non-machine candidates, and unresolved candidates, with brief reasons, so no lead disappears from the inventory.
 
 Keep the report diagnostic; reserve refactoring recommendations for when the user asks. Never claim runtime reachability from static code alone; distinguish observed transitions from inferred ones. The map is complete only when every app-owned production root and discovered state carrier has a disposition, and every unresolved transition or external boundary is listed.
