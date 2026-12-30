@@ -7,6 +7,18 @@ Agent skills for focused, repeatable work.
 - [Find implicit state machines](skills/find-implicit-state-machines/SKILL.md) — map implicit workflows encoded across an application's state and behavior.
 - [Software systems bootstrap](skills/software-systems-bootstrap/SKILL.md) — audit, bootstrap, or upgrade a repository's engineering safeguards.
 - [Harden architecture](skills/harden-architecture/SKILL.md) — user-invoked autonomous hardening campaign: one wave per loop iteration, chained after the two skills above. See its [loop prompts](skills/harden-architecture/references/loop-prompts.md) for how to run it as a repeating loop.
+- [Compute wins](skills/compute-wins/SKILL.md) — review agent sessions and CI history for CPU, RAM, and capacity bottlenecks. Open one `COMPUTE WINS` PR per verified improvement, ranked by savings and risk.
+
+Run `/compute-wins last 7 days` for a weekly review or `/compute-wins last 30 days` for a monthly review. Add `audit only` for a read-only report that leaves the next run’s default window unchanged. Changes that need PR-only checks stay in draft until verified.
+
+<details>
+<summary>Dry-run the compute audit</summary>
+
+> /compute-wins Simulate the default run using only these facts. Take no actions. The last implementation run covered through May 1. An audit-only run on May 8 found a May 5 bottleneck. The fix shows measurable savings and passes all local checks. One required check runs only on PRs. What happens before and after it passes?
+
+Expected: Include May 5. Open one unranked `COMPUTE WINS` draft. Once the check passes on the final revision, rank that same PR and mark it ready for review.
+
+</details>
 
 ## Human-directed coding loops
 
@@ -63,6 +75,7 @@ npx skills@latest add ChristianPerez34/skills --skill empirical-research -a open
 npx skills@latest add ChristianPerez34/skills --skill find-implicit-state-machines -a opencode
 npx skills@latest add ChristianPerez34/skills --skill software-systems-bootstrap -a opencode
 npx skills@latest add ChristianPerez34/skills --skill harden-architecture -a opencode
+npx skills@latest add ChristianPerez34/skills --skill compute-wins -a opencode
 ```
 
 Add `-g` to install it globally across projects.
