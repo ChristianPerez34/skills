@@ -8,6 +8,9 @@ Agent skills for focused, repeatable work.
 - [Software systems bootstrap](skills/software-systems-bootstrap/SKILL.md) — audit, bootstrap, or upgrade a repository's engineering safeguards.
 - [Harden architecture](skills/harden-architecture/SKILL.md) — user-invoked autonomous hardening campaign: one wave per loop iteration, chained after the two skills above. See its [loop prompts](skills/harden-architecture/references/loop-prompts.md) for how to run it as a repeating loop.
 - [Compute wins](skills/compute-wins/SKILL.md) — review agent sessions and CI history for CPU, RAM, and capacity bottlenecks. Open one `COMPUTE WINS` PR per verified improvement, ranked by savings and risk.
+- [Tool call wins](skills/tool-call-wins/SKILL.md) — measure how long agents wait for tools, identify 10x opportunities and open one `TOOL CALL WINS` PR per verified improvement, ranked by time saved and risk.
+
+Run `/tool-call-wins` to investigate and fix slow calls from the last 30 days. Use `/tool-call-wins last 7 days audit only` for a read-only report. Parallel waits count once: two simultaneous calls taking 10s and 8s block for 10s, not 18s.
 
 Run `/compute-wins last 7 days` for a weekly review or `/compute-wins last 30 days` for a monthly review. Add `audit only` for a read-only report that leaves the next run’s default window unchanged. Changes that need PR-only checks stay in draft until verified.
 
@@ -76,6 +79,7 @@ npx skills@latest add ChristianPerez34/skills --skill find-implicit-state-machin
 npx skills@latest add ChristianPerez34/skills --skill software-systems-bootstrap -a opencode
 npx skills@latest add ChristianPerez34/skills --skill harden-architecture -a opencode
 npx skills@latest add ChristianPerez34/skills --skill compute-wins -a opencode
+npx skills@latest add ChristianPerez34/skills --skill tool-call-wins -a opencode
 ```
 
 Add `-g` to install it globally across projects.
